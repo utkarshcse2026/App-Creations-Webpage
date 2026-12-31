@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Utkarsh Creations — Games, Apps &amp; Updates</title>
+  <meta name="description" content="Official hub for Utkarsh Agrawal's Android games and apps — Auto Rush 3D, Vibe Arcade, PaisaLog, release updates, and privacy policies." />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162038;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #facc15;
+      --green: #4ade80;
+      --cyan: #22d3ee;
+      --rose: #fb7185;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 18% 0%, #132145 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(7, 11, 20, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0; gap: 14px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.15rem; letter-spacing: 0.6px; color: var(--gold); }
+    .navLinks { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 0.92rem; font-weight: 700; }
+    .navLinks a { color: var(--muted); }
+    .navLinks a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero { padding: 54px 0 36px; text-align: center; }
+    .kicker {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.35);
+      color: var(--cyan); font-size: 0.8rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.6vw, 3.3rem); font-weight: 900; letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #facc15, #4ade80, #22d3ee);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      margin-bottom: 12px;
+    }
+    .hero p { max-width: 650px; margin: 0 auto 24px; color: var(--muted); font-size: 1.05rem; }
+    .heroBtns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px;
+      font-weight: 800; font-size: 0.92rem; cursor: pointer; border: 1px solid var(--border);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btnPrimary { background: var(--green); color: #052e16; border-color: #bbf7d0; }
+    .btnGhost { background: var(--surface); color: var(--text); }
+
+    /* Section Headings */
+    section { padding: 34px 0; }
+    .secHead {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
+    }
+    .secHead h2 { font-size: 1.55rem; font-weight: 900; }
+    .secHead p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Filters */
+    .filterBar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 999px; padding: 7px 14px; font-size: 0.84rem; font-weight: 800; cursor: pointer;
+    }
+    .chip.active { background: rgba(250, 204, 21, 0.16); color: var(--gold); border-color: rgba(250, 204, 21, 0.5); }
+
+    /* Creations Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 22px; display: flex; flex-direction: column; gap: 12px; cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px); border-color: rgba(250, 204, 21, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .cardTop { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .appEmoji {
+      width: 52px; height: 52px; border-radius: 14px; background: var(--surface-2);
+      display: flex; align-items: center; justify-content: center; font-size: 28px;
+      border: 1px solid var(--border);
+    }
+    .badge {
+      font-size: 0.72rem; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(74, 222, 128, 0.14); color: var(--green); border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+    .card h3 { font-size: 1.25rem; font-weight: 900; color: var(--text); }
+    .pkg { font-family: ui-monospace, monospace; font-size: 0.78rem; color: var(--cyan); }
+    .cardDesc { color: var(--muted); font-size: 0.92rem; flex: 1; }
+    .cardFooter {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.84rem; font-weight: 800; color: var(--gold);
+    }
+
+    /* Updates Timeline */
+    .updatesList { display: grid; gap: 12px; }
+    .updateItem {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px 20px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .updateMeta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 0.8rem; font-weight: 800; color: var(--cyan); }
+    .updateItem h3 { font-size: 1.05rem; font-weight: 800; }
+    .updateItem p { color: var(--muted); font-size: 0.9rem; }
+
+    /* Static Privacy Policies (Crawlable by Google Play Console) */
+    .policyCard {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 22px; margin-bottom: 16px;
+    }
+    .policyCard h3 { color: var(--gold); font-size: 1.2rem; font-weight: 900; margin-bottom: 6px; }
+    .policyMeta { font-size: 0.84rem; color: var(--cyan); font-weight: 700; margin-bottom: 12px; }
+    .policyCard ul { padding-left: 20px; color: #cbd5e1; font-size: 0.92rem; display: grid; gap: 6px; }
+
+    /* Modal */
+    .modalBackdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(4, 8, 16, 0.82);
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+      backdrop-filter: blur(6px);
+    }
+    .modalBackdrop.hidden { display: none; }
+    .modal {
+      width: 100%; max-width: 660px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border: 1.5px solid rgba(250, 204, 21, 0.45);
+      border-radius: 22px; padding: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modalTop { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+    .closeBtn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 14px; font-weight: 900; cursor: pointer;
+    }
+    .detailGrid { display: grid; gap: 12px; }
+    .detailBox { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .detailBox h4 { color: var(--gold); font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 6px; }
+    .detailBox p, .detailBox li { color: #cbd5e1; font-size: 0.9rem; }
+    .detailBox ul { padding-left: 18px; display: grid; gap: 4px; }
+    .urlPill {
+      display: block; word-break: break-all; margin-top: 6px;
+      font-family: ui-monospace, monospace; font-size: 0.8rem; color: var(--cyan);
+      background: rgba(7, 11, 20, 0.75); padding: 8px 10px; border-radius: 8px;
+    }
+    .modalActions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 26px 0 40px; text-align: center;
+      color: var(--muted); font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">🎮 Utkarsh Creations</div>
+      <nav class="navLinks">
+        <a href="#creations">My Creations</a>
+        <a href="#updates">Game Updates</a>
+        <a href="#privacy">Privacy Policies</a>
+        <a href="https://github.com/utkarshcse2026/VibeArcadeApp" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="kicker">Indie Mobile Games &amp; Android Apps</span>
+      <h1>My Creations &amp; Release Hub</h1>
+      <p>Explore playable builds, release notes, features, app links, and official privacy policies for every game and Android app created by Utkarsh Agrawal.</p>
+      <div class="heroBtns">
+        <a class="btn btnPrimary" href="#creations">Browse My Creations</a>
+        <a class="btn btnGhost" href="#autorush3d-privacy">Auto Rush 3D Privacy Policy</a>
+      </div>
+    </section>
+
+    <section id="creations">
+      <div class="secHead">
+        <div>
+          <h2>My Creations</h2>
+          <p>Click any application card to view full details, features, links, and its privacy policy.</p>
+        </div>
+        <div class="filterBar">
+          <button class="chip active" data-filter="all" type="button">All (3)</button>
+          <button class="chip" data-filter="game" type="button">Games (2)</button>
+          <button class="chip" data-filter="app" type="button">Apps (1)</button>
+        </div>
+      </div>
+      <div class="grid" id="creationsGrid"></div>
+    </section>
+
+    <section id="updates">
+      <div class="secHead">
+        <div>
+          <h2>Latest Updates &amp; Changelogs</h2>
+          <p>Recent builds, improvements, and Play Store milestones.</p>
+        </div>
+      </div>
+      <div class="updatesList">
+        <article class="updateItem">
+          <div class="updateMeta"><span>Dec 31, 2026</span><span>AUTO RUSH 3D · v1.4.0 (Build 5)</span></div>
+          <h3>Curved S-Roads, Hill-Climb Style Stages, Fuel &amp; 60 FPS Pipeline</h3>
+          <p>Added 256m winding curved tracks across Neon Bazaar, Coastal Highway, and Heritage Old Town; progressive 800m / 1,500m / 2,400m+ stages; Fuel meter with jerrycan pickups; 5 unlockable &amp; purchasable rides; 4-part Garage Tuning; Gas/Reverse Pedals, Steering Wheel &amp; Tilt steering; and a dedicated Fast 60 FPS pipeline.</p>
+        </article>
+        <article class="updateItem">
+          <div class="updateMeta"><span>Dec 30, 2026</span><span>VIBE ARCADE · v1.0.0</span></div>
+          <h3>Standalone Arcade Hub &amp; LAN Mini-Games</h3>
+          <p>Separated Auto Rush 3D into its own standalone app while keeping Vibe Arcade focused on fast 2D arcade challenges, achievements, and multiplayer mini-games.</p>
+        </article>
+        <article class="updateItem">
+          <div class="updateMeta"><span>Dec 2026</span><span>PAISALOG · v1.0.2 (Build 5)</span></div>
+          <h3>Offline Expense &amp; SMS Transaction Ledger</h3>
+          <p>Added production release hardening, dark/light ledger UI polish, and clean local backup support with zero external tracking.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Static crawlable privacy policies for Google Play Console & direct anchor URLs -->
+    <section id="privacy">
+      <div class="secHead">
+        <div>
+          <h2>Official App Privacy Policies</h2>
+          <p>Direct public privacy disclosures for Google Play Store listings.</p>
+        </div>
+      </div>
+
+      <article class="policyCard" id="autorush3d-privacy">
+        <h3>Privacy Policy — Auto Rush 3D</h3>
+        <div class="policyMeta">Package: com.utkarshagrawal.autorush3d · Effective Date: December 31, 2026 · Developer: Utkarsh Agrawal</div>
+        <ul>
+          <li><strong>No Personal Data Collected:</strong> Auto Rush 3D is an offline 3D arcade driving game. No sign-in, account creation, name, email, phone number, or location data is collected or transmitted.</li>
+          <li><strong>Local Storage Only:</strong> Game progress, coin wallet, unlocked rides, vehicle upgrades, stage stars, and run history with dates are saved strictly on your device using Android local storage (<code>AsyncStorage</code>).</li>
+          <li><strong>Sensors &amp; Permissions:</strong> Optional accelerometer tilt data is processed locally in real time purely for steering when Tilt mode is selected and is never recorded or shared. Vibration (<code>VIBRATE</code>) and audio are used solely for gameplay feedback. Camera, microphone, contacts, and external storage permissions are disabled.</li>
+          <li><strong>No Third-Party Trackers or Ads:</strong> This release contains zero advertising SDKs, zero analytics trackers, and sends zero data to external servers.</li>
+          <li><strong>Data Deletion &amp; Contact:</strong> Uninstalling the app or clearing app storage permanently deletes all local scores and save data. For privacy questions, contact the developer email listed on the Google Play Store listing.</li>
+        </ul>
+      </article>
+
+      <article class="policyCard" id="vibearcade-privacy">
+        <h3>Privacy Policy — Vibe Arcade</h3>
+        <div class="policyMeta">Package: com.utkarshagrawal.vibearcade · Effective Date: December 31, 2026</div>
+        <ul>
+          <li><strong>Offline Arcade Collection:</strong> Vibe Arcade stores mini-game high scores and achievements locally on your device. No personal information is collected or uploaded to external servers.</li>
+          <li><strong>No Ads or Trackers:</strong> Contains no third-party ad networks or behavioral tracking SDKs.</li>
+        </ul>
+      </article>
+
+      <article class="policyCard" id="paisalog-privacy">
+        <h3>Privacy Policy — PaisaLog</h3>
+        <div class="policyMeta">Package: com.utkarsh.paisalog · Effective Date: December 31, 2026</div>
+        <ul>
+          <li><strong>On-Device Financial Ledger:</strong> PaisaLog keeps all expense entries and optional transaction SMS parsing strictly on your device. Data is never sold or transmitted to third-party servers.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Utkarsh Agrawal · Built for fast static hosting (GitHub Pages / Netlify / Vercel) ·
+      <a href="https://github.com/utkarshcse2026/VibeArcadeApp" target="_blank" rel="noopener">Source Repository</a>
+    </div>
+  </footer>
+
+  <!-- App Details Modal -->
+  <div id="appModalBackdrop" class="modalBackdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modalTop">
+        <div style="display:flex;gap:12px;align-items:center;">
+          <div id="mEmoji" class="appEmoji">🛺</div>
+          <div>
+            <h2 id="mTitle" style="font-size:1.35rem;font-weight:900;">App Name</h2>
+            <div id="mMeta" class="pkg">com.example.app · v1.0</div>
+          </div>
+        </div>
+        <button id="mClose" class="closeBtn" type="button">✕ Close</button>
+      </div>
+      <div class="detailGrid">
+        <div class="detailBox">
+          <h4>Function &amp; Overview</h4>
+          <p id="mSummary"></p>
+        </div>
+        <div class="detailBox">
+          <h4>Key Features</h4>
+          <ul id="mFeatures"></ul>
+        </div>
+        <div class="detailBox">
+          <h4>Links &amp; App URLs</h4>
+          <p><strong>App / Showcase URL:</strong><span id="mAppUrl" class="urlPill"></span></p>
+          <p style="margin-top:8px;"><strong>Source Repository:</strong><span id="mRepoUrl" class="urlPill"></span></p>
+          <p style="margin-top:8px;"><strong>Privacy Policy URL:</strong><span id="mPrivacyUrl" class="urlPill"></span></p>
+        </div>
+        <div class="detailBox">
+          <h4>Privacy Policy Summary</h4>
+          <p id="mPrivacySummary"></p>
+        </div>
+      </div>
+      <div class="modalActions">
+        <a id="mOpenPolicy" class="btn btnPrimary" href="#autorush3d-privacy">Read Full Privacy Policy</a>
+        <a id="mOpenRepo" class="btn btnGhost" href="https://github.com/utkarshcse2026/VibeArcadeApp" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CREATIONS = [
+      {
+        id: 'autorush3d',
+        category: 'game',
+        emoji: '🛺',
+        name: 'Auto Rush 3D',
+        version: 'v1.4.0 (Build 5)',
+        packageId: 'com.utkarshagrawal.autorush3d',
+        status: 'Play Console Testing',
+        shortDesc: '3D endless & stage-based street racer featuring curved roads, live weather, rain, 5 vehicles, fuel management, and tilt/wheel controls.',
+        functionText: 'An offline 3D WebGL driving game built for Android where players steer an auto-rickshaw (plus unlockable Bike, Sedan, 4x4 SUV, and Golden Express) along winding S-curved streets, dodge moving traffic, grab red fuel jerrycans, collect coins, and clear progressive 800m–5,400m+ stages.',
+        features: [
+          '3 Procedural Maps: Neon Bazaar, Coastal Highway, Heritage Old Town with 256m winding curves',
+          'Live Night / Day / Sunny sky modes and Rain ON/OFF toggle with planar wet-road reflections',
+          'Hill Climb Racing progression: Fuel bar, Jerrycan refills, Multi-value coins (5/25/100/500), Stars, 4-part Garage Tuning',
+          '5 Vehicles unlocked by milestones & bought with coins (Rickshaw, Bike, Sedan, 4x4 SUV, Golden Express)',
+          'Customizable Controls: Gas & Reverse Pedals, Interactive Steering Wheel, Classic Arrows, and Gyro/Accelerometer Tilt',
+          'Fast 60 FPS mobile graphics mode + Local High Score Records with timestamps'
+        ],
+        repoUrl: 'https://github.com/utkarshcse2026/VibeArcadeApp/tree/autorush-3d',
+        privacyAnchor: '#autorush3d-privacy',
+        privacySummary: 'Collects zero personal data. High scores, coin wallet, upgrades, and stage stars are stored locally on the device via AsyncStorage. No ads or tracking SDKs.'
+      },
+      {
+        id: 'vibearcade',
+        category: 'game',
+        emoji: '🕹️',
+        name: 'Vibe Arcade',
+        version: 'v1.0.0 (Build 1)',
+        packageId: 'com.utkarshagrawal.vibearcade',
+        status: 'Published Repo',
+        shortDesc: 'All-in-one offline mini-game arcade hub packed with puzzle, reflex, and casual LAN challenge games.',
+        functionText: 'A multi-game Android arcade collection allowing quick offline play across curated 2D and arcade mini-games with local scoreboards and achievements.',
+        features: [
+          'Multiple bite-sized arcade & strategy mini-games in one app',
+          'Offline high-score tracking and unlockable achievements',
+          'Zero ads, instant launch, and lightweight mobile footprint'
+        ],
+        repoUrl: 'https://github.com/utkarshcse2026/VibeArcadeApp',
+        privacyAnchor: '#vibearcade-privacy',
+        privacySummary: 'Stores mini-game scores locally on your device only. Zero personal data collection, no accounts required, and no third-party analytics.'
+      },
+      {
+        id: 'paisalog',
+        category: 'app',
+        emoji: '💰',
+        name: 'PaisaLog',
+        version: 'v1.0.2 (Build 5)',
+        packageId: 'com.utkarsh.paisalog',
+        status: 'Android App',
+        shortDesc: 'Privacy-first offline personal expense tracker and smart SMS transaction ledger built for daily budgeting.',
+        functionText: 'Helps users log daily income and expenses cleanly offline on Android with optional local SMS parsing for bank alerts—keeping every rupee and record strictly on the device.',
+        features: [
+          'Clean daily, weekly, and monthly expense ledger',
+          'Optional on-device SMS parsing for transaction tracking',
+          '100% private offline storage with zero cloud uploads'
+        ],
+        repoUrl: 'https://github.com/utkarshcse2026/paisalog',
+        privacyAnchor: '#paisalog-privacy',
+        privacySummary: 'All expense logs and optional local SMS parses stay exclusively on your Android device. Nothing is transmitted or sold.'
+      }
+    ];
+
+    const grid = document.getElementById('creationsGrid');
+    const chips = document.querySelectorAll('.chip');
+    const backdrop = document.getElementById('appModalBackdrop');
+
+    function baseUrl() {
+      return window.location.origin === 'null'
+        ? window.location.href.split('#')[0].split('?')[0]
+        : window.location.origin + window.location.pathname;
+    }
+
+    function openAppDetails(id) {
+      const app = CREATIONS.find((c) => c.id === id);
+      if (!app) return;
+      const rootUrl = baseUrl();
+      document.getElementById('mEmoji').textContent = app.emoji;
+      document.getElementById('mTitle').textContent = app.name + ' — ' + app.version;
+      document.getElementById('mMeta').textContent = app.packageId + ' · ' + app.status;
+      document.getElementById('mSummary').textContent = app.functionText;
+
+      const ul = document.getElementById('mFeatures');
+      ul.innerHTML = '';
+      app.features.forEach((f) => {
+        const li = document.createElement('li');
+        li.textContent = f;
+        ul.appendChild(li);
+      });
+
+      document.getElementById('mAppUrl').textContent = rootUrl + '?app=' + app.id;
+      document.getElementById('mRepoUrl').textContent = app.repoUrl;
+      document.getElementById('mPrivacyUrl').textContent = rootUrl + app.privacyAnchor;
+      document.getElementById('mPrivacySummary').textContent = app.privacySummary;
+
+      const polBtn = document.getElementById('mOpenPolicy');
+      polBtn.href = app.privacyAnchor;
+      polBtn.onclick = () => backdrop.classList.add('hidden');
+
+      document.getElementById('mOpenRepo').href = app.repoUrl;
+      backdrop.classList.remove('hidden');
+    }
+
+    function renderGrid(filter = 'all') {
+      grid.innerHTML = '';
+      CREATIONS.filter((c) => filter === 'all' || c.category === filter).forEach((app) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.tabIndex = 0;
+        card.innerHTML = `
+          <div class="cardTop">
+            <div class="appEmoji">${app.emoji}</div>
+            <span class="badge">${app.status}</span>
+          </div>
+          <div>
+            <h3>${app.name}</h3>
+            <div class="pkg">${app.packageId} · ${app.version}</div>
+          </div>
+          <p class="cardDesc">${app.shortDesc}</p>
+          <div class="cardFooter">
+            <span>View Details &amp; Privacy Policy</span>
+            <span>→</span>
+          </div>
+        `;
+        card.addEventListener('click', () => openAppDetails(app.id));
+        card.addEventListener('keydown', (e) => { if (e.key === 'Enter') openAppDetails(app.id); });
+        grid.appendChild(card);
+      });
+    }
+
+    chips.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        chips.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderGrid(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById('mClose').addEventListener('click', () => backdrop.classList.add('hidden'));
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.classList.add('hidden'); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') backdrop.classList.add('hidden'); });
+
+    renderGrid('all');
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('app')) openAppDetails(params.get('app'));
+  </script>
+</body>
+</html>
